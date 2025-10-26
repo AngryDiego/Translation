@@ -45,16 +45,28 @@ namespace Translation
                 string from = cmbFrom.SelectedItem.ToString();
                 string to = cmbTo.SelectedItem.ToString();
 
-                var content = new StringContent(
-                    $"DeepL-Auth-Key={apiKey}&source_lang={from}&target_lang={to}", Encoding.UTF8, "application/x-www-form-urlencoded"
-                    );
+                var content = new FormUrlEncodedContent(new[]
+                {
+                    new KeyValuePair<string, string> ("auth_key", apiKey),
+                    new KeyValuePair<string, string> ("text", unTransText),
+                    new KeyValuePair<string, string> ("source_lang", from),
+                    new KeyValuePair<string, string> ("target_lang", to)
+                });
 
-                var response = await client.PostAsync("https://api.deepl.com/v2/translate", content) ;
+                var response = await client.PostAsync("https://api-free.deepl.com/v2/translate", content) ;
 
                 var json = await response.Content.ReadAsStringAsync();
 
-                var translation = JsonConvert.DeserializeObject<TranslationResponse>(json);
-                txtOutput.Text = translation?.results?[0].text ?? $"{response.StatusCode}";
+                if (response.IsSuccessStatusCode)
+                {
+                    var translation = JsonConvert.DeserializeObject<TranslationResponse>(json);
+                    txtOutput.Text = translation.results[0].text;
+                }
+                else
+                {
+                    txtOutput.Text = $"Error - {response.StatusCode}\n{json}";
+                }
+               
             }
             catch(Exception ex)
             {

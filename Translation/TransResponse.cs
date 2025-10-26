@@ -8,12 +8,13 @@ namespace Translation
 {
     public class TranslationResult
     {
-        public string text { get; set; }
+        public string? text { get; set; }
+        public string? detectedSourceLanguange { get; set; }
     }
 
     public class TranslationResponse
     {
-        public List<TranslationResult> results { get; set; }
+        public List<TranslationResult>? results { get; set; }
     }
 
 }
