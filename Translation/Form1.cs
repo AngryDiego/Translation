@@ -60,7 +60,7 @@ namespace Translation
                 if (response.IsSuccessStatusCode)
                 {
                     var translation = JsonConvert.DeserializeObject<TranslationResponse>(json);
-                    txtOutput.Text = translation.results[0].text;
+                    txtOutput.Text = translation.translations[0].text;
                 }
                 else
                 {

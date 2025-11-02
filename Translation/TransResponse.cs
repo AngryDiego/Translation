@@ -14,7 +14,7 @@ namespace Translation
 
     public class TranslationResponse
     {
-        public List<TranslationResult>? results { get; set; }
+        public List<TranslationResult>? translations { get; set; }
     }
 
 }
